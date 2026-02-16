@@ -1,0 +1,30 @@
+# Media files
+*.mp4
+*.avi
+*.mkv
+*.mov
+*.ts
+*.m3u8
+*.flv
+
+# Build artifacts
+*.o
+*.so
+*.a
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Docker
+.dockerignore
