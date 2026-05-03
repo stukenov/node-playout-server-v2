@@ -1,5 +1,5 @@
 # Use Ubuntu as base image
-FROM ubuntu:22.04 AS libmfx-build
+FROM ubuntu:24.04 AS libmfx-build
 
 # Install required packages
 RUN apt-get update && apt-get install -y \
@@ -30,7 +30,7 @@ RUN make install
 # ----------------------------------------------------------------------------
 # Этап 2: Сборка FFmpeg
 # ----------------------------------------------------------------------------
-FROM ubuntu:22.04 AS ffmpeg-build
+FROM ubuntu:24.04 AS ffmpeg-build
 
 # Install build dependencies
 RUN apt-get update && apt-get install -y \
@@ -61,7 +61,7 @@ RUN make install
 # ----------------------------------------------------------------------------
 # Финальный этап: "чистый" контейнер с FFmpeg
 # ----------------------------------------------------------------------------
-FROM ubuntu:22.04
+FROM ubuntu:24.04
 
 # Copy FFmpeg and libmfx from previous stage
 COPY --from=ffmpeg-build /usr/local /usr/local
